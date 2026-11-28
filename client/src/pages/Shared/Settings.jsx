@@ -1,0 +1,14 @@
+import React,{useContext,useState} from 'react';
+import {useNavigate} from 'react-router-dom';
+import {DoorOpen,AlertCircle} from 'lucide-react';
+import {AuthContext} from '../../context/AuthContext';
+import AccountSecurity from '../../components/ui/AccountSecurity';
+import {Page,panel,Dialog,field} from '../../components/ui/PortalUI';
+import api from '../../services/api';
+export default function Settings(){
+ const {user,logout}=useContext(AuthContext),navigate=useNavigate(),[open,O]=useState(false),[message,M]=useState(''),[busy,B]=useState(false),[error,E]=useState(''),[confirmed,C]=useState(false);
+ async function leave(e){e.preventDefault();if(!confirmed||busy)return;B(true);E('');try{await api.post('/auth/leave-gym',{confirm:true,message});await logout();navigate('/login',{replace:true,state:{message:'You have left the gym. Your existing records are retained.'}})}catch(e){E(e.response?.data?.message||'Unable to leave the gym. Please try again.')}finally{B(false)}}
+ const available=['MEMBER','TRAINER'].includes(user?.role);
+ return <Page title="Account Settings" description="Manage your password and gym account."><AccountSecurity/>{available&&<section className={panel+' !border-red-500/25 flex flex-wrap items-center justify-between gap-4'}><div className="flex min-w-0 flex-1 items-start gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-500/15 text-red-400"><DoorOpen size={22} aria-hidden="true"/></span><div className="min-w-0"><h2 className="font-heading text-xl font-semibold text-red-400">Leave Gym</h2><p className="mt-1 max-w-2xl text-sm text-zinc-400">Leaving disables your account and signs you out. Your attendance, financial records and previous activity remain with the gym. Existing outstanding balances are not cancelled.</p></div></div><button data-compact-action type="button" className="ml-auto rounded-lg border border-red-500/60 px-4 py-3 text-sm font-semibold text-red-400 hover:bg-red-500/10" onClick={()=>{M('');C(false);E('');O(true)}}>Leave Gym</button></section>}
+ {open&&available&&<Dialog title="Leave IRON HOUSE" description="Confirm your departure" icon={AlertCircle} onClose={()=>{if(!busy)O(false)}} onSubmit={leave} busy={busy} submitLabel="Confirm leaving" error={error}><p className="text-sm text-zinc-300">This will archive your account immediately and revoke login access. The administrator will be notified.</p><label className="block space-y-2 text-sm">Optional message to the administrator<textarea rows={4} maxLength={2000} className={field} value={message} onChange={e=>M(e.target.value)} placeholder="Tell the gym why you are leaving (optional)."/></label><label className="flex items-start gap-2 text-sm"><input type="checkbox" required checked={confirmed} onChange={e=>C(e.target.checked)} className="mt-1 accent-[#FF7417]"/>I understand that I will lose login access and my past records will remain stored.</label></Dialog>}</Page>
+}

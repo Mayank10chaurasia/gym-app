@@ -1,0 +1,225 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =================================
+   IRON HOUSE - GLOBAL THEME
+================================= */
+
+:root {
+  font-family: "Inter", sans-serif;
+
+  --primary-bg: #111111;
+  --secondary-bg: #1c1c1c;
+  --accent: #f97316;
+  --primary-text: #ffffff;
+  --secondary-text: #a1a1aa;
+  --border-color: #333333;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Inter", sans-serif;
+}
+
+/* =================================
+   LINKS AND BUTTONS
+================================= */
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =================================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444444;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}
+
+/* =================================
+   SELECTION
+================================= */
+
+::selection {
+  background: #f97316;
+  color: #ffffff;
+}
+
+/* Native keyboard-accessible checkboxes with consistent theme. */
+input[type="checkbox"] { appearance:none !important; -webkit-appearance:none !important; width:20px !important; height:20px !important; flex-shrink:0; border:1px solid #62666D; border-radius:5px; background:#25282D; display:inline-grid; place-content:center; cursor:pointer; }
+input[type="checkbox"]:checked { background:#FF7417; border-color:#FF7417; }
+input[type="checkbox"]:checked::after { content:""; width:6px; height:10px; border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px,-1px); }
+input[type="checkbox"]:focus-visible { outline:2px solid #FF7417; outline-offset:3px; }
+input[type="checkbox"]:disabled { opacity:.5; cursor:not-allowed; }
+
+/* Theme shared by dashboard and public forms, including portal controls. */
+@layer utilities {
+  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), textarea, select):focus {
+    @apply !border-[#FF7417] !outline-none !ring-1 !ring-[#FF7417];
+  }
+  :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), textarea, select):hover {
+    @apply !border-[#FF7417];
+  }
+  input[type="radio"] { @apply !accent-[#FF7417]; }
+  input[type="date"], input[type="month"], input[type="time"] { color-scheme: dark; }
+}
+
+/* One outline on the white search/filter wrapper, never a nested focus box. */
+.iron-search:hover,.iron-search:focus-within { outline: 1px solid #FF7417; outline-offset: 1px; }
+.iron-search input,.iron-search input:hover,.iron-search input:focus,
+.iron-search button,.iron-search button:hover,.iron-search button:focus-visible {
+  border-color: transparent !important; box-shadow:none !important; outline:none !important;
+}
+
+/* Default action dimensions; compact only inside constrained table action rows. */
+@layer utilities {
+  [data-compact-action] { @apply inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-lg whitespace-nowrap; }
+  [data-action-row] { @apply flex flex-nowrap items-center gap-2 whitespace-nowrap; }
+  @media (max-width: 1440px) {
+    [data-action-row] { @apply gap-1.5; }
+    [data-action-row] [data-compact-action] { @apply !h-9 !min-h-[36px] !gap-1.5 !px-3 !py-1.5 !text-sm; }
+    [data-action-row] [data-compact-action] > svg { @apply !h-4 !w-4 shrink-0; }
+  }
+}
+
+/* Standard pagination; matches Workout Management controls. */
+.ih-page-button {
+  @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#30343B] bg-[#25282D] text-white transition-colors hover:border-[#FF7417] hover:text-[#FF7417] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#30343B] disabled:hover:text-white;
+}
+
+/* Preserve complete account names within scrollable table rows. */
+td .ih-person-name { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+
+/* Neutral actions and inactive tabs use the same subtle lightening as Renew. */
+:is(button,a[class~="justify-center"],a.ih-view-action)[class~="bg-[#1C1F24]"]:not([class*="!bg-"]),
+:is(button,a[class~="justify-center"],a.ih-view-action)[class~="bg-[#25282D]"]:not([class*="!bg-"]),
+.ih-view-action, .ih-page-button {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+:is(button,a[class~="justify-center"],a.ih-view-action)[class~="bg-[#1C1F24]"]:not([class*="!bg-"]):not(:disabled):hover {
+  background-color: #272A2F;
+}
+:is(button,a[class~="justify-center"],a.ih-view-action)[class~="bg-[#25282D]"]:not([class*="!bg-"]):not(:disabled):hover,
+.ih-page-button:not(:disabled):hover,
+[data-history-action]:hover .ih-view-action,
+[data-history-action]:focus-visible .ih-view-action {
+  background-color: #303337;
+}
+:is(button,a[class~="justify-center"],a.ih-view-action):is([class~="bg-[#1C1F24]"],[class~="bg-[#25282D]"]):not([class*="!bg-"]):not(:disabled):hover,
+.ih-page-button:not(:disabled):hover,
+[data-history-action]:hover .ih-view-action,
+[data-history-action]:focus-visible .ih-view-action {
+  border-color: #30343B;
+}
+:is(button,a[class~="justify-center"],a.ih-view-action):is([class~="bg-[#1C1F24]"],[class~="bg-[#25282D]"])[class~="text-white"]:not([class*="!bg-"]):not(:disabled):hover,
+.ih-page-button:not(:disabled):hover {
+  color: #FFFFFF;
+}
+.ih-view-action:where(button, a):focus-visible {
+  outline: 2px solid #FF7417;
+  outline-offset: 2px;
+}
+
+/* Wide records scroll within their own section, not across the dashboard. */
+.ih-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.ih-table-scroll::-webkit-scrollbar { height: 8px; }
+
+/* Individual statistic, metric and summary tiles only. */
+.ih-stat-hover {
+  transition: border-color 200ms ease;
+}
+.ih-stat-hover:hover {
+  border-color: rgb(255 116 23 / 60%);
+}
+
+/* Solid action buttons: restore the original darker hover shades. */
+:is(button,a):is([class~="bg-[#FF7417]"],[class~="!bg-[#FF7417]"]) { --ih-solid-hover: #E9650C; }
+:is(button,a):is([class~="bg-[#F97316]"],[class~="bg-primaryAccent"]) { --ih-solid-hover: #EA580C; }
+:is(button,a):is([class~="bg-orange-600"]) { --ih-solid-hover: #C2410C; }
+:is(button,a):is([class~="bg-green-600"],[class~="!bg-green-600"]) { --ih-solid-hover: #15803D; }
+:is(button,a):is([class~="bg-green-700"],[class~="!bg-green-700"]) { --ih-solid-hover: #166534; }
+:is(button,a):is([class~="bg-blue-600"],[class~="!bg-blue-600"],[class~="bg-[#2563EB]"]) { --ih-solid-hover: #1D4ED8; }
+:is(button,a):is([class~="bg-blue-700"],[class~="!bg-blue-700"]) { --ih-solid-hover: #1E40AF; }
+:is(button,a):is([class~="bg-red-600"],[class~="!bg-red-600"]) { --ih-solid-hover: #B91C1C; }
+:is(button,a):is([class~="bg-red-700"],[class~="!bg-red-700"]) { --ih-solid-hover: #991B1B; }
+:is(button,a):is([class~="bg-amber-700"]) { --ih-solid-hover: #92400E; }
+:is(button,a):is([class~="bg-[#FF7417]"],[class~="!bg-[#FF7417]"],[class~="bg-[#F97316]"],[class~="bg-primaryAccent"],[class~="bg-orange-600"],[class~="bg-green-600"],[class~="!bg-green-600"],[class~="bg-green-700"],[class~="!bg-green-700"],[class~="bg-blue-600"],[class~="!bg-blue-600"],[class~="bg-[#2563EB]"],[class~="bg-blue-700"],[class~="!bg-blue-700"],[class~="bg-red-600"],[class~="!bg-red-600"],[class~="bg-red-700"],[class~="!bg-red-700"],[class~="bg-amber-700"]) {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+:is(button,a):is([class~="bg-[#FF7417]"],[class~="!bg-[#FF7417]"],[class~="bg-[#F97316]"],[class~="bg-primaryAccent"],[class~="bg-orange-600"],[class~="bg-green-600"],[class~="!bg-green-600"],[class~="bg-green-700"],[class~="!bg-green-700"],[class~="bg-blue-600"],[class~="!bg-blue-600"],[class~="bg-[#2563EB]"],[class~="bg-blue-700"],[class~="!bg-blue-700"],[class~="bg-red-600"],[class~="!bg-red-600"],[class~="bg-red-700"],[class~="!bg-red-700"],[class~="bg-amber-700"]):not(:disabled):not([aria-disabled="true"]):hover {
+  background-color: var(--ih-solid-hover) !important;
+}
+
+/* Consistent subtle hover on record rows; headers and status colors stay fixed. */
+.ih-table-scroll table tbody tr {
+  transition: background-color 180ms ease;
+}
+.ih-table-scroll table tbody tr:hover {
+  background-color: #25282D;
+}
+
+/* Individual history/membership record hover, without changing enclosing panels. */
+.ih-record-hover, .ih-membership-record, .ih-record-summary {
+  transition: background-color 180ms ease;
+}
+.ih-record-hover:hover, .ih-record-summary:hover {
+  background-color: #1C1F24;
+}
+.ih-membership-record:hover {
+  background-color: #212429;
+}

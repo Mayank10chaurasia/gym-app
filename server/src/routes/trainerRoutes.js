@@ -1,0 +1,57 @@
+import __ihImport0 from "../services/activityNotifications.js";
+import __ihImport1 from "express";
+import __ihImport2 from "../middlewares/authMiddleware.js";
+import __ihImport3 from "../middlewares/roleMiddleware.js";
+import c from "../controllers/trainerController.js";
+import __ihImport5 from "../controllers/personalAttendanceController.js";
+import messages from "../controllers/messageController.js";
+import calculators from "../controllers/calculatorController.js";
+let __ihExport;
+const {activity}=__ihImport0;
+const router=__ihImport1.Router();
+const {protect}=__ihImport2;
+const {authorize}=__ihImport3;
+
+router.use(protect,authorize(['TRAINER']));
+router.get('/dashboard',c.getDashboard);
+router.get('/members',c.getMyMembers);
+router.get('/members/:id',c.getMemberDetail);
+router.get('/workouts',c.getWorkouts);
+router.post('/workouts',activity('WORKOUT_CREATE'),c.createWorkout);
+router.patch('/workouts/:id',activity('WORKOUT_EDIT'),c.updateWorkout);
+router.delete('/workouts/:id',activity('WORKOUT_DELETE'),c.deleteWorkout);
+router.post('/assign-workout',activity('WORKOUT_ASSIGN'),c.assignWorkout);
+router.post('/workouts/assign',activity('WORKOUT_ASSIGN'),c.assignWorkout);
+router.get('/diet-plans',c.getDietPlans);
+router.post('/diet-plans',activity('DIET_CREATE'),c.createDietPlan);
+router.patch('/diet-plans/:id',activity('DIET_EDIT'),c.updateDietPlan);
+router.delete('/diet-plans/:id',activity('DIET_DELETE'),c.deleteDietPlan);
+router.get('/diet-assignments',c.getDietAssignments);
+router.post('/assign-diet',activity('DIET_ASSIGN'),c.assignDietPlan);
+router.post('/diet-plans/assign',activity('DIET_ASSIGN'),c.assignDietPlan);
+router.post('/unassign-diet',activity('DIET_UNASSIGN'),c.unassignDietPlan);
+router.get('/attendance',c.getAttendance);
+router.get('/my-attendance',__ihImport5.list);
+router.post('/attendance',activity('ATTENDANCE'),c.markAttendance);
+router.get('/progress',c.getProgress);
+router.post('/progress',activity('PROGRESS'),c.addProgress);
+router.get('/salary',c.getSalary);
+router.get('/salary/:id/pdf',c.salaryPdf);
+router.get('/profile',c.getProfile);
+router.patch('/profile',activity('PROFILE'),c.updateProfile);
+router.get('/notifications',c.getMyNotifications);
+
+
+router.get('/messages',messages.contacts);
+router.get('/messages/unread',messages.unread);
+router.get('/messages/:peer',messages.list);
+router.patch('/messages/:peer/read',messages.read);
+router.post('/messages/:peer',messages.send);
+router.post('/calculators/estimate',calculators.calculate);
+router.get('/calculators',calculators.history);
+router.post('/calculators',calculators.save);
+router.delete('/calculators/:id',calculators.remove);
+__ihExport=router;
+
+export default __ihExport;
+export { __ihExport as "module.exports" };

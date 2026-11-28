@@ -1,0 +1,11 @@
+import React,{useState} from 'react';
+import {Plus,X} from 'lucide-react';
+import {Field,field,secondary,primary} from './PortalUI';
+export const defaultMeasurements=[{key:'weight',name:'Weight',unit:'kg'},...['Chest','Waist','Hips','Arm','Thigh'].map(name=>({key:name.toLowerCase(),name,unit:'cm'}))];
+export default function MeasurementFields({rows,onChange}){
+ const [open,O]=useState(false),[name,N]=useState(''),[unit,U]=useState('');
+ const update=(i,patch)=>onChange(rows.map((r,j)=>j===i?{...r,...patch}:r));
+ const exists=rows.some(r=>r.name.toLowerCase()===name.trim().toLowerCase());
+ function add(){if(!name.trim()||exists)return;const standard=defaultMeasurements.find(r=>r.name.toLowerCase()===name.trim().toLowerCase());onChange([...rows,standard?{...standard,value:''}:{key:crypto.randomUUID(),name:name.trim(),unit:unit.trim(),value:'',custom:true}]);N('');U('');O(false)}
+ return <div className="space-y-3"><div className="grid gap-3 sm:grid-cols-2">{rows.map((r,i)=><div key={r.key} className="min-w-0"><div className="mb-2 flex items-center justify-between gap-2"><label htmlFor={'measurement-'+r.key} className="text-sm font-medium text-zinc-200">{r.name}{r.unit?' ('+r.unit+')':''}</label><button type="button" aria-label={'Remove '+r.name} title={'Remove '+r.name} onClick={()=>onChange(rows.filter((_,j)=>i!==j))} className="rounded p-1 text-zinc-400 hover:text-red-400"><X size={16}/></button></div><input id={'measurement-'+r.key} type="number" min="0.001" max="1000" step="any" className={field} value={r.value??''} onChange={e=>update(i,{value:e.target.value})}/></div>)}</div><button type="button" className="inline-flex items-center gap-1 text-sm font-semibold text-[#FF7417] hover:underline" onClick={()=>O(!open)}><Plus size={16}/>Add New Field</button>{open&&<div className="rounded-lg border border-[#30343B] p-3 space-y-3"><div className="grid sm:grid-cols-2 gap-3"><Field label="Field name"><input maxLength={60} className={field} value={name} onChange={e=>N(e.target.value)} placeholder="e.g. Shoulder"/></Field><Field label="Unit (optional)"><input maxLength={15} className={field} value={unit} onChange={e=>U(e.target.value)} placeholder="cm, kg, reps"/></Field></div><button type="button" className={primary} disabled={!name.trim()||exists||rows.length>=36} onClick={add}><Plus size={16}/>Add Field</button></div>}</div>
+}
